@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>A Digital Valentine’s Dossier</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --accent: #ff9eb5;
+      --accent-2: #ffd6e0;
+      --accent-3: #f6b1c3;
+      --bg-light: #fff6f8;
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --text: #4a2f36;
+      --muted: #7a5a63;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Times New Roman', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: url('https://i.imgur.com/4ALTMjP.png') center/cover fixed no-repeat;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 245, 248, 0.9);
+      z-index: -1;
+    }
+
+    header {
+      padding: 1.5rem 2rem;
+      backdrop-filter: blur(14px);
+      background: rgba(255,255,255,0.65);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,182,193,0.5);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      margin-top: 0.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0.3rem 0.5rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    nav button:hover, nav button.active {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    section {
+      display: none;
+      padding: 3rem 1.5rem 4rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section.active { display: block; }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 30px 60px rgba(255, 158, 181, 0.3);
+    }
+
+    .hero {
+      text-align: center;
+      font-size: 1.8rem;
+      line-height: 1.4;
+      margin-bottom: 2rem;
+      animation: floatIn 1.2s ease forwards;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hearts span {
+      position: absolute;
+      color: var(--accent);
+      opacity: 0.6;
+      animation: floatUp 6s linear infinite;
+      font-size: 1.2rem;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(1); opacity: 0.6; }
+      to { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    .nodes {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .node {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .node:hover::after {
+      content: attr(data-note);
+      position: absolute;
+      bottom: -2.2rem;
+      background: #000;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.7rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .timeline {
+      border-left: 2px solid var(--accent);
+      margin-left: 1rem;
+      padding-left: 1.5rem;
+    }
+
+    .event {
+      margin-bottom: 1.2rem;
+      cursor: pointer;
+    }
+
+    .event strong { color: var(--accent); }
+
+    .hidden { display: none; }
+
+  
+    .music-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.music-sub {
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.playlist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.playlist-card {
+  width: 280px;
+  padding: 1rem;
+  border-radius: 16px;
+  background: #fff0f5;
+  box-shadow: 0 15px 35px rgba(255,158,181,0.35);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.playlist-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px rgba(255,158,181,0.45);
+}
+
+.cd-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
+
+.cd-spin {
+  font-size: 2.4rem;
+  animation: spin 6s linear infinite;
+}
+
+/* Spin animation */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Optional: playlist titles & descriptions */
+.playlist-card strong {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.playlist-card p {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-bottom: 0.7rem;
+}
+
+
+.header-flex {
+  display: flex;
+  align-items: center; /* vertical center */
+  gap: 1.5rem;
+}
+
+.vinyl-spin {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #555 0%, #222 60%, #000 100%);
+  position: relative;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  animation: spin-vinyl 4s linear infinite;
+  transform-origin: 50% 50%; /* ensures proper spinning */
+  flex-shrink: 0; /* prevents shrinking when text wraps */
+}
+
+/* Grooves effect */
+.vinyl-spin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    rgba(255,255,255,0.05) 0px,
+    rgba(255,255,255,0.05) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+/* Center label */
+.vinyl-spin::after {
+  content: '';
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  background: #ff9eb5;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 4px rgba(0,0,0,0.5);
+}
+
+@keyframes spin-vinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Optional: make header text scale nicely with big vinyl */
+.music-text h2 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; 
+}
+
+.music-sub {
+  font-family: 'Dancing Script', cursive;
+  opacity: 0.85;
+  margin: 0.2rem 0 0;
+  font-size: 1rem;
+}
+
+
+#noticed .bouquet-header {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 1.8rem;
+  font-family: 'Playfair Display', serif;
+}
+
+#noticed .bouquet-scene {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  height: 440px;
+  margin: 0 auto;
+}
+
+#noticed .bouquet-group {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 420px;
+  height: 420px;
+}
+
+
+/* prettier bouquet fit */
+#noticed .bouquet-wrap {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 265px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* BIG BEAR */
+#noticed .bouquet-bear {
+  position: absolute;
+  bottom: -18px;
+  right: -120px;
+  width: 230px;   /* BIG like you wanted */
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* flower base */
+#noticed .flower-img {
+  position: absolute;
+  width: 78px;
+  left: -120px;
+  transform: scale(0.75);
+  transition: 
+    left 1s cubic-bezier(.22,1,.36,1),
+    bottom 1s cubic-bezier(.22,1,.36,1),
+    transform 0.8s ease;
+  z-index: 2;
+}
+
+/* focus */
+#noticed .flower-img.focus {
+  left: 170px !important;
+  bottom: 245px !important;
+  transform: scale(1.6);
+  z-index: 7;
+}
+
+
+
+
+
+/* TEXT UNDER FLOWER */
+#noticed .flower-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: 145px;
+  transform: translateX(-50%);
+  background: #ffe6f0;
+  color: #7a3b4a;
+  padding: 10px 16px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  max-width: 300px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(255,158,181,0.35);
+  pointer-events: none;
+}
+
+
+
+    .countdown {
+      font-size: 1.4rem;
+      text-align: center;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .column {
+      background: rgba(255,255,255,0.05);
+      padding: 0.8rem;
+      border-radius: 14px;
+      min-height: 200px;
+    }
+
+    .task {
+      background: var(--card-bg);
+      padding: 0.5rem;
+      border-radius: 10px;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+   .polaroid-card {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.polaroid-sub {
+  text-align: center;
+  font-size: .9rem;
+  opacity: .7;
+  margin-bottom: 1.4rem;
+}
+
+.polaroids {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.2rem;
+  margin-bottom: 2rem;
+}
+
+.polaroid {
+  width: 240px;
+  background: #fff;
+  padding: 1rem 1rem 2rem;
+  border-radius: 6px;
+  box-shadow:
+    0 22px 45px rgba(255,158,181,0.35),
+    0 6px 14px rgba(0,0,0,0.06);
+  transform: rotate(var(--r));
+  position: relative;
+  transition: transform .3s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(var(--r)) scale(1.05);
+}
+
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 48px;
+  height: 16px;
+  background: rgba(255, 214, 224, 0.95);
+  transform: translateX(-50%) rotate(-2deg);
+  border-radius: 4px;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: .6rem;
+}
+
+.polaroid input {
+  border: none;
+  border-bottom: 1px dashed #e7a9b7;
+  background: transparent;
+  width: 100%;
+  text-align: center;
+  outline: none;
+}
+
+.polaroid .date {
+  font-size: .7rem;
+  opacity: .65;
+  margin-bottom: .3rem;
+}
+
+.polaroid .caption {
+  font-size: .8rem;
+  font-family: 'Courier New', monospace;
+}
+
+.polaroid-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.upload-btn {
+  background: #ffd6e0;
+  color: #4a2f36;
+  border: none;
+  padding: .7rem 1.4rem;
+  border-radius: 999px;
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+.commit-btn {
+  background: linear-gradient(135deg, #ff9eb5, #f6b1c3);
+  color: #fff;
+  border: none;
+  padding: .8rem 1.6rem;
+  border-radius: 999px;
+  font-size: .95rem;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(255,158,181,.45);
+}
+
+.delete-polaroid {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  border: none;
+  background: #ffe1ea;
+  color: #7a3b4a;
+  font-size: .7rem;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  opacity: .8;
+}
+
+.delete-polaroid:hover {
+  opacity: 1;
+}
+
+.commit-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 245, 248, 0.95);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.commit-box {
+  background: #fff;
+  padding: 2.2rem;
+  border-radius: 26px;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(255,158,181,.4);
+  max-width: 320px;
+}
+
+.commit-question {
+  font-size: 1.2rem;
+  margin-bottom: 1.4rem;
+}
+
+.commit-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.yes-btn {
+  background: linear-gradient(135deg, #ff9eb5, #f6b1c3);
+  color: white;
+  border: none;
+  padding: .7rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: .9rem;
+}
+
+.no-btn {
+  background: #ffe1ea;
+  color: #7a3b4a;
+  border: none;
+  padding: .7rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: .9rem;
+}
+
+
+
+
+    .reactions button {
+      margin: 0.4rem;
+      background: var(--accent);
+      border: none;
+      border-radius: 999px;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      opacity: 0.6;
+      padding-bottom: 2rem;
+    }
+
+    .easter {
+      position: fixed;
+      bottom: 8px;
+      right: 10px;
+      font-size: 0.7rem;
+      opacity: 0.15;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<header>
+  <h1>A Digital Valentine’s Dossier…</h1>
+  <nav>
+    <button class="active" onclick="showPage('home')">The Vibe</button>
+    <button onclick="showPage('music')">The Soundtrack</button>
+    <button onclick="showPage('noticed')">Build a Bouquet</button>
+    <button onclick="showPage('march')">Countdown to March</button>
+    <button onclick="showPage('final')">A Final Note</button>
+  </nav>
+</header>
+
+<section id="home" class="active">
+  <div class="card hero">HAPPY VALENTINES DAY NED !! 💞 <br> since I'm not good with words.</div>
+
+  <div class="card">
+    <h3>Connection Map</h3>
+    <div class="nodes">
+      <div class="node" data-note="That 2am alien debate">👽</div>
+      <div class="node" data-note="Your elite music taste">🎧</div>
+      <div class="node" data-note="The meme that started it all">😂</div>
+      <div class="node" data-note="Late-night thoughts">🌙</div>
+      <div class="node" data-note="Unnecessary opinions">🎮</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Just Some Shared Moments</h3>
+    <p style="opacity:.8">No labels. No milestones. Just things that happened and stuck.</p>
+    <div class="nodes">
+      <div class="node" data-note="That conversation that accidentally lasted way too long">💬</div>
+      <div class="node" data-note="Same sense of humor. Verified.">😅</div>
+      <div class="node" data-note="We both overthink. A little.">🧠</div>
+      <div class="node" data-note="Comfortably random topics">✨</div>
+    </div>
+  </div>
+      <div class="event" onclick="toggle(this)"><strong>Week 2</strong> — Meme lore begins<div class="hidden">Still laughing. No regrets.</div></div>
+      <div class="event" onclick="toggle(this)"><strong>Recently</strong> — March became a thing<div class="hidden">Yeah… I smiled at my screen.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="music">
+  <div class="card music-header">
+  <div class="header-flex">
+    <div class="vinyl-spin"></div>
+    <div class="music-text">
+      <h2>The Soundtrack</h2>
+      <p class="music-sub">Playlists and songs that reminded me of you 🩷 </p>
+    </div>
+  </div>
+</div>
+
+
+
+  <div class="playlist">
+    <!-- Playlist 1 -->
+    <div class="card playlist-card">
+      <div class="cd-container">
+        <div class="cd-spin">💿</div>
+      </div>
+      <strong>My Favorite Person</strong>
+      <p>When thinking of you.</p>
+      <iframe style="border-radius:18px" src="https://open.spotify.com/embed/playlist/1850vWd2wnn1Vg2DLXsHMM" width="100%" height="200" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+
+    <!-- Playlist 2 -->
+    <div class="card playlist-card">
+      <div class="cd-container">
+        <div class="cd-spin">💿</div>
+      </div>
+      <strong>Disney Songs for You</strong>
+      <p>In which I'll force you to listen to these.</p>
+      <iframe style="border-radius:18px" src="https://open.spotify.com/embed/playlist/6IRBqRC0fcgcUJxVmPFqNN" width="100%" height="200" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+
+    <!-- Playlist 3 -->
+    <div class="card playlist-card">
+      <div class="cd-container">
+        <div class="cd-spin">💿</div>
+      </div>
+      <strong>About You (Taylor Swift)</strong>
+      <p> Obviously there’s a Taylor Swift playlist.</p>
+      <iframe style="border-radius:18px" src="https://open.spotify.com/embed/playlist/4NcPumqhh5dtjUHZQrDHD6" width="100%" height="200" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="noticed">
+  <div class="card bouquet-header">
+    <em>10 things i LOVE about you.</em>
+  </div>
+<div class="bouquet-scene" id="bouquetScene">
+  <div class="bouquet-group">
+
+    <!-- FLOWERS (same images reused) -->
+    <img src="https://i.imgur.com/nqGvrs2.png" class="flower-img" data-text="I love how soft and safe you make me feel." data-x="200" data-y="230">
+    <img src="https://i.imgur.com/nQKOi41.png" class="flower-img" data-text="I love how calm you are, even when things get hard." data-x="175" data-y="205">
+    <img src="https://i.imgur.com/gv66VBk.png" class="flower-img" data-text="I love how you get curious about the smallest things." data-x="225" data-y="210">
+    <img src="https://i.imgur.com/G3osE6S.png" class="flower-img" data-text="I love how deep you are." data-x="195" data-y="185">
+    <img src="https://i.imgur.com/ffFiSQm.png" class="flower-img" data-text="I love how you always try to stay positive." data-x="215" data-y="165">
+    <img src="https://i.imgur.com/nqGvrs2.png" class="flower-img" data-text="I love how you notice little things about me." data-x="185" data-y="155">
+    <img src="https://i.imgur.com/nQKOi41.png" class="flower-img" data-text="I love how you’re always yourself with me." data-x="205" data-y="140">
+
+    <!-- WRAPPER -->
+    <img src="https://i.imgur.com/KJCzZhO.png" class="bouquet-wrap">
+
+    <!-- BIG BEAR -->
+    <img src="https://i.imgur.com/Qh5t7S7.png" class="bouquet-bear">
+
+  </div>
+</div>
+
+  </div>
+
+  <div class="flower-tooltip" id="flowerTooltip"></div>
+</section>
+
+   
+
+
+<section id="march">
+  <div class="card countdown">
+    Official Countdown: Pending Date Finalization<br><br>
+    Alternate Countdown: <span id="fake">0</span> seconds
+  </div>
+
+  <div class="card polaroid-card">
+  <h3>This Space Is Reserved for Memories 💘</h3>
+  <p class="polaroid-sub">USSSSS 💗</p>
+
+  <div class="polaroids" id="polaroidGallery">
+    <!-- Polaroids will be generated here -->
+  </div>
+
+  <input
+    type="file"
+    accept="image/*"
+    multiple
+    id="photoInput"
+    style="display:none"
+    onchange="addPolaroids(event)"
+  />
+
+  <div class="polaroid-actions">
+    <button class="upload-btn" onclick="document.getElementById('photoInput').click()">
+      Add photos 📸
+    </button>
+
+    <button class="commit-btn" onclick="openCommitModal()">
+  Commit to Filling These Frames? 🥹🌸
+</button>
+
+<div id="commitModal" class="commit-modal">
+  <div class="commit-box">
+    <p class="commit-question">Commit to filling these frames?</p>
+    <div class="commit-buttons">
+      <button class="yes-btn" onclick="commitYes()">Yes 💗</button>
+      <button class="no-btn" onclick="commitNo()">No 😐</button>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</div>
+
+
+<section id="final">
+  <div class="card">
+    Hey. Making this was just a fun way to say I’ve really liked getting to know you. The talking stage has been a vibe, and I’m excited for March. No pressure. Just… this is cool.
+  </div>
+  <div class="card reactions">
+    <button onclick="react('Mission accomplished 😊')">This is cute.</button>
+    <button onclick="react('The highest compliment 🥲')">You’re a nerd.</button>
+    <button onclick="react('YES 🎉 See you in March!')">See you in March.</button>
+    <p id="reaction"></p>
+  </div>
+</section>
+
+<footer>
+  Happy Valentine's day Ned.  ~ Feb 14, 2026, Sarah💘
+</footer>
+
+<div class="easter" onclick="egg()">❤</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  function react(text) {
+    document.getElementById('reaction').textContent = text;
+  }
+
+  // floating hearts
+  const heartBox = document.querySelector('.hearts');
+  setInterval(() => {
+    const h = document.createElement('span');
+    h.textContent = '💗';
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.bottom = '-20px';
+    heartBox.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }, 600);
+
+  // popup flowers on click
+  document.addEventListener('click', (e) => {
+    const flower = document.createElement('div');
+    flower.textContent = '💘';
+    flower.style.position = 'fixed';
+    flower.style.left = e.clientX + 'px';
+    flower.style.top = e.clientY + 'px';
+    flower.style.fontSize = '1.4rem';
+    flower.style.pointerEvents = 'none';
+    flower.style.animation = 'pop 1s ease forwards';
+    document.body.appendChild(flower);
+    setTimeout(()=>flower.remove(),1000);
+  });
+
+  const style = document.createElement('style');
+  style.textContent = `@keyframes pop {from{transform:scale(0);opacity:1}to{transform:scale(1.8);opacity:0}}`;
+  document.head.appendChild(style);
+
+  let clicks = 0;
+  function egg() {
+    clicks++;
+    if(clicks === 5) alert('Okay wow you’re observant. Send me a meme.');
+  }
+
+
+const STORAGE_KEY = 'polaroidGalleryData';
+
+// Load saved polaroids on page load
+window.addEventListener('load', loadPolaroids);
+
+function loadPolaroids() {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  const gallery = document.getElementById('polaroidGallery');
+  gallery.innerHTML = '';
+
+  saved.forEach(data => createPolaroid(data));
+}
+
+function savePolaroids() {
+  const data = [];
+  document.querySelectorAll('.polaroid').forEach(p => {
+    data.push({
+      img: p.querySelector('img').src,
+      date: p.querySelector('.date').value,
+      caption: p.querySelector('.caption').value,
+      rotation: p.style.getPropertyValue('--r')
+    });
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function addPolaroids(event) {
+  Array.from(event.target.files).slice(0,6).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      createPolaroid({
+        img: e.target.result,
+        date: '',
+        caption: '',
+        rotation: `${Math.random()*6-3}deg`
+      });
+      savePolaroids();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function createPolaroid(data) {
+  const gallery = document.getElementById('polaroidGallery');
+  const p = document.createElement('div');
+  p.className = 'polaroid';
+  p.style.setProperty('--r', data.rotation || '0deg');
+
+  p.innerHTML = `
+    <button class="delete-polaroid">✕</button>
+    <img src="${data.img}">
+    <input class="date" placeholder="March __, 2025" value="${data.date || ''}">
+    <input class="caption" placeholder="what we did here" value="${data.caption || ''}">
+  `;
+
+  // Save on edit
+  p.querySelector('.date').addEventListener('input', savePolaroids);
+  p.querySelector('.caption').addEventListener('input', savePolaroids);
+
+  // Delete
+  p.querySelector('.delete-polaroid').addEventListener('click', () => {
+    p.remove();
+    savePolaroids();
+  });
+
+  gallery.appendChild(p);
+}
+
+
+function openCommitModal() {
+  document.getElementById('commitModal').style.display = 'flex';
+}
+
+function closeCommitModal() {
+  document.getElementById('commitModal').style.display = 'none';
+}
+
+function commitYes() {
+  closeCommitModal();
+  showCommitMessage("YAYAYAYAYAY!! 💗🌸 I'll see you in March!");
+}
+
+function commitNo() {
+  closeCommitModal();
+  showCommitMessage("kys. ☹");
+}
+
+function showCommitMessage(text) {
+  const overlay = document.createElement('div');
+  overlay.style.position = 'fixed';
+  overlay.style.inset = 0;
+  overlay.style.background = 'rgba(255,245,248,.95)';
+  overlay.style.display = 'flex';
+  overlay.style.alignItems = 'center';
+  overlay.style.justifyContent = 'center';
+  overlay.style.fontSize = '2rem';
+  overlay.style.color = '#ff7fa0';
+  overlay.style.zIndex = 10000;
+  overlay.textContent = text;
+  document.body.appendChild(overlay);
+
+  setTimeout(() => overlay.remove(), 1800);
+}
+
+
+const section = document.querySelector("#noticed");
+const flowers = section.querySelectorAll(".flower-img");
+const tooltip = section.querySelector("#flowerTooltip");
+
+/* vertical lineup on left */
+flowers.forEach((flower, i) => {
+  flower.style.bottom = 320 - i * 45 + "px";
+});
+
+/* animation sequence */
+async function buildBouquet() {
+  for (let flower of flowers) {
+
+    // move to center & enlarge
+    flower.classList.add("focus");
+
+    // show text
+    tooltip.textContent = flower.dataset.text;
+    tooltip.style.opacity = 1;
+
+    await wait(2000);
+
+    // fade text
+    tooltip.style.opacity = 0;
+
+    // shrink + move into bouquet
+    flower.classList.remove("focus");
+    flower.classList.add("placed");
+
+    flower.style.left = flower.dataset.x + "px";
+    flower.style.bottom = flower.dataset.y + "px";
+
+    await wait(900);
+  }
+}
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function setLeftStack() {
+  flowers.forEach((flower, i) => {
+    flower.classList.remove("placed", "focus");
+    flower.style.left = "-115px";
+    flower.style.bottom = 330 - i * 42 + "px";
+    flower.style.transform = "scale(0.75)";
+  });
+}
+
+
+window.addEventListener("load", buildBouquet);
+
+
+
+
+
+
+</script>
+</body>
+
+</html>
